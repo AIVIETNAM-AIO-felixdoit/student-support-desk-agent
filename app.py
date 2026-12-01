@@ -127,7 +127,7 @@ class H(BaseHTTPRequestHandler):
             except Exception as ex:
                 models = f"error: {ex}"
             b = json.dumps({"ok": True, "llm_key_set": llm.available(), "base_url": llm.BASE_URL,
-                            "model_in_use": llm.MODEL, "models_visible_to_key": models}).encode()
+                            "model_in_use": llm.MODEL, "key_sha256_prefix": __import__("hashlib").sha256(os.environ.get("LLAMA_API_KEY", "").encode()).hexdigest()[:8], "models_visible_to_key": models}).encode()
             self.send_response(200); self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
             return
