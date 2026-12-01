@@ -3,6 +3,7 @@ services:
     name: student-support-desk-agent
     runtime: python
     plan: free
+    region: singapore
     buildCommand: pip install -r requirements.txt
     startCommand: python app.py serve
     healthCheckPath: /
