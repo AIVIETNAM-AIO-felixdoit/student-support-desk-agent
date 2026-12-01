@@ -2,7 +2,7 @@
 
 ![Student Support Desk Agent](assets/thumbnail.png)
 
-**Team DeskGuard** · [Live snapshot](https://aivietnam-aio-felixdoit.github.io/student-support-desk-agent/) · [Demo video](demo/demo_walkthrough.mp4)
+**Team DeskGuard** · **[Live app](https://deskguard-agent.azurewebsites.net)** · [Static snapshot](https://aivietnam-aio-felixdoit.github.io/student-support-desk-agent/) · [Demo video](demo/demo_walkthrough.mp4)
 
 **Track:** Public Life & Access / Community & Operations
 **Tagline:** An agent that turns messy student requests into accountable actions, and knows when to hand them to a human.
@@ -109,11 +109,15 @@ python app.py queue | python app.py log
 
 Demo users: `S1001` and `S1003` (verified students), `S1002` (unverified), `STAFF01` (staff, used by the UI's staff buttons).
 
-### Deploy (Render)
+### Deploy
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/AIVIETNAM-AIO-felixdoit/student-support-desk-agent)
+**Live:** https://deskguard-agent.azurewebsites.net (Azure App Service, Japan East, Python 3.12). Health check: `/health`.
 
-`render.yaml` sets up a free web service. You only provide `LLAMA_API_KEY`. The public demo is capped by `LLM_DAILY_LIMIT` and `IP_HOURLY_LIMIT`. Past the cap it visibly falls back to rules.
+```bash
+python scripts/deploy_azure.py   # zips app + agent/ with POSIX paths and runs `az webapp deploy`
+```
+
+Note: the Meta Model API returned no models for our key when called from Render's IPs (tested Oregon and Singapore). The same key works from Azure, GitHub Actions and local machines. `render.yaml` and `Dockerfile` are kept for other hosts. If a host can't reach the LLM, the app visibly falls back to rules (`source: rules` on each decision) and never auto-executes on rule-only confidence.
 
 ## 7. Technologies
 
