@@ -1,0 +1,26 @@
+name: llm-reachability
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Probe Meta Model API from a cloud runner
+        env:
+          LLAMA_API_KEY: ${{ secrets.LLAMA_API_KEY }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          k = os.environ["LLAMA_API_KEY"]
+          ip = urllib.request.urlopen("https://api.ipify.org", timeout=10).read().decode()
+          print("runner public IP:", ip)
+          for i in range(5):
+              d = json.loads(urllib.request.urlopen(urllib.request.Request(
+                  "https://api.meta.ai/v1/models", headers={"Authorization": "Bearer " + k}), timeout=20).read())
+              print("models visible:", len(d.get("data", [])))
+          from agent.decisions import extract
+          e = extract("bro im locked out of my portal and my assignment is due tonight")
+          print("extract source:", e.source, "category:", e.category, "notes:", e.notes)
+          PY
