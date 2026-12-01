@@ -3,6 +3,10 @@
 **Track:** Public Life & Access / Community & Operations
 **Tagline:** An agent that turns messy student requests into accountable actions, and knows when to hand them to a human.
 
+## Demo video
+
+[`demo/demo_walkthrough.mp4`](demo/demo_walkthrough.mp4): a 2:46 narrated walkthrough. Every request is processed live by `muse-spark-1.3`, including a real incorrect decision (step 9) and the staff correction (step 10). Regenerate it with `python scripts/make_demo.py` (needs `pip install edge-tts` and ffmpeg).
+
 ## 1. Problem
 
 University support desks receive hundreds of unstructured messages ("bro my login broke and assignment due tonight", "charged twice pls refund"). Staff triage them by hand, urgent safety issues get buried, and simple tasks (password resets, work orders) wait days. A plain chatbot can't safely *act* here: refunds are money, password resets are an identity risk, and safety reports need a human immediately.

@@ -63,7 +63,7 @@ def page(con, msg=""):
     e = html.escape
     out = [f"<html><head><meta charset=utf-8><title>Support Desk Agent</title><style>{CSS}</style></head><body>",
            "<h1>Student Support Desk Agent</h1>",
-           f"<p>LLM: <b>{'Meta Llama API key set (' + e(llm.MODEL) + '); each row shows if LLM or rule fallback decided' if llm.available() else 'OFF - rule fallback'}</b>. "
+           f"<p>LLM: <b>{'Meta Model API (' + e(llm.MODEL) + '); each row shows whether the LLM or the rule fallback decided' if llm.available() else 'OFF - rule fallback'}</b>. "
            "All decisions below are AI-assisted and logged.</p>",
            f"<p style='color:#a00'>{e(msg)}</p>" if msg else "",
            "<h2>1. Submit request</h2><form method=post action=/submit>Requester ID <input name=uid value=S1001> "
