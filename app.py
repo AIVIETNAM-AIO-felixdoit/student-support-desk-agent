@@ -121,6 +121,16 @@ class H(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
 
     def do_GET(self):
+        if urlparse(self.path).path == "/health":
+            try:
+                models = llm.list_models()
+            except Exception as ex:
+                models = f"error: {ex}"
+            b = json.dumps({"ok": True, "llm_key_set": llm.available(), "base_url": llm.BASE_URL,
+                            "model_in_use": llm.MODEL, "models_visible_to_key": models}).encode()
+            self.send_response(200); self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
+            return
         con = connect()
         msg = parse_qs(urlparse(self.path).query).get("msg", [""])[0]
         self._send(page(con, msg))

@@ -46,11 +46,50 @@ def _consume_quota():
     _usage["count"] += 1
 
 
-def chat_json(system: str, user: str, timeout: int = 30) -> dict:
+PREFERRED = ["muse-spark-1.3", "muse-spark-1.2", "muse-spark-1.1", "muse-wonder-1.0", "muse-ember-1.0"]
+
+
+def list_models(timeout: int = 20) -> list:
+    key = os.environ.get("LLAMA_API_KEY")
+    if not key:
+        return []
+    req = urllib.request.Request(BASE_URL + "/models", headers={
+        "Authorization": f"Bearer {key}", "User-Agent": "student-support-desk-agent/1.0"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        d = json.loads(r.read().decode())
+    return [m.get("id") for m in d.get("data", [])]
+
+
+def _fallback_model():
+    """Pick the best chat model this key can actually see (called on model_not_found)."""
+    global MODEL
+    try:
+        avail = list_models()
+    except Exception:
+        return False
+    for m in PREFERRED + [a for a in avail if a and a.startswith("muse-") and "voice" not in a
+                          and "image" not in a and "contributor" not in a]:
+        if m in avail and m != MODEL:
+            MODEL = m
+            return True
+    return False
+
+
+def chat_json(system: str, user: str, timeout: int = 30, _retry=True) -> dict:
     key = os.environ.get("LLAMA_API_KEY")
     if not key:
         raise LLMError("LLAMA_API_KEY not set")
-    _consume_quota()
+    if _retry:
+        _consume_quota()
+    try:
+        return _chat(key, system, user, timeout)
+    except LLMError as e:
+        if _retry and "model_not_found" in str(e) and _fallback_model():
+            return chat_json(system, user, timeout, _retry=False)
+        raise
+
+
+def _chat(key, system, user, timeout):
     body = {
         "model": MODEL,
         "temperature": 0,
