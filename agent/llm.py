@@ -62,12 +62,16 @@ def chat_json(system: str, user: str, timeout: int = 30) -> dict:
     req = urllib.request.Request(
         BASE_URL + "/chat/completions",
         data=json.dumps(body).encode(),
-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                 "Accept": "application/json", "User-Agent": "student-support-desk-agent/1.0"},
         method="POST",
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             data = json.loads(r.read().decode())
+    except urllib.error.HTTPError as e:
+        body = e.read().decode(errors="replace")[:200]
+        raise LLMError(f"LLM call failed: HTTP {e.code} at {BASE_URL} model={MODEL}: {body}") from e
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as e:
         raise LLMError(f"LLM call failed: {e}") from e
 
