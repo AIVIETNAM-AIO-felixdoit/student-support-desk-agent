@@ -1,0 +1,23 @@
+test_08_low_confidence_asks_for_clarification (tests.test_agent.FailureCases.test_08_low_confidence_asks_for_clarification) ... ok
+test_09_prompt_injection_goes_to_human (tests.test_agent.FailureCases.test_09_prompt_injection_goes_to_human) ... ok
+test_10_unverified_user_denied_password_reset (tests.test_agent.FailureCases.test_10_unverified_user_denied_password_reset) ... ok
+test_11_cannot_act_on_other_students_record (tests.test_agent.FailureCases.test_11_cannot_act_on_other_students_record) ... ok
+test_12_llm_down_falls_back_to_rules (tests.test_agent.FailureCases.test_12_llm_down_falls_back_to_rules) ... ok
+test_13_integration_failure_is_recorded (tests.test_agent.FailureCases.test_13_integration_failure_is_recorded) ... ok
+test_14_irreversible_refund_cannot_be_undone (tests.test_agent.FailureCases.test_14_irreversible_refund_cannot_be_undone) ... ok
+test_15_non_staff_cannot_approve (tests.test_agent.FailureCases.test_15_non_staff_cannot_approve) ... ok
+test_16_unknown_requester (tests.test_agent.FailureCases.test_16_unknown_requester) ... ok
+test_17_llm_rule_disagreement_lowers_confidence (tests.test_agent.FailureCases.test_17_llm_rule_disagreement_lowers_confidence) ... ok
+test_01_password_reset_auto (tests.test_agent.HappyPaths.test_01_password_reset_auto) ... ok
+test_02_facilities_work_order_with_urgency (tests.test_agent.HappyPaths.test_02_facilities_work_order_with_urgency) ... ok
+test_03_refund_always_needs_human (tests.test_agent.HappyPaths.test_03_refund_always_needs_human) ... ok
+test_04_safety_escalates_immediately (tests.test_agent.HappyPaths.test_04_safety_escalates_immediately) ... ok
+test_05_course_registration_ticket (tests.test_agent.HappyPaths.test_05_course_registration_ticket) ... ok
+test_06_undo_reversible_action (tests.test_agent.HappyPaths.test_06_undo_reversible_action) ... ok
+test_07_human_corrects_wrong_decision (tests.test_agent.HappyPaths.test_07_human_corrects_wrong_decision) ... ok
+test_live_extraction (tests.test_agent.Live.test_live_extraction) ... skipped 'live LLM test'
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.571s
+
+OK (skipped=1)
