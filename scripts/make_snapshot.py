@@ -17,6 +17,7 @@ from agent.store import connect  # noqa: E402
 from agent import pipeline as P  # noqa: E402
 import app  # noqa: E402
 
+LIVE = "https://deskguard-agent.azurewebsites.net"
 REPO = "https://github.com/AIVIETNAM-AIO-felixdoit/student-support-desk-agent"
 
 con = connect()
@@ -49,6 +50,7 @@ banner = (
     "<div style='background:#0b1d3a;color:#fff;padding:16px 20px;border-radius:8px;margin-bottom:16px'>"
     f"<b>Static snapshot of a live run</b> ({when}, LLM: {llm.MODEL if llm.available() else 'rule fallback'}). "
     "Buttons are removed: this page is read-only. "
+    f"<b><a style='color:#7fd18b' href='{LIVE}'>▶ Try the LIVE app</a></b> · "
     f"To run it yourself: <a style='color:#9cd3ff' href='{REPO}'>GitHub repo</a> · "
     f"<a style='color:#9cd3ff' href='{REPO}/blob/master/demo/demo_walkthrough.mp4'>narrated demo video</a> · "
     f"<a style='color:#9cd3ff' href='{REPO}#3-decision-map'>decision map</a></div>"
