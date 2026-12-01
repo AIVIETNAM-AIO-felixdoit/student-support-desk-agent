@@ -1,5 +1,9 @@
 # Student Support Desk Agent
 
+![Student Support Desk Agent](assets/thumbnail.png)
+
+**Team DeskGuard** · [Live snapshot](https://aivietnam-aio-felixdoit.github.io/student-support-desk-agent/) · [Demo video](demo/demo_walkthrough.mp4)
+
 **Track:** Public Life & Access / Community & Operations
 **Tagline:** An agent that turns messy student requests into accountable actions, and knows when to hand them to a human.
 
@@ -126,4 +130,6 @@ Built solo during the hack window.
 
 ## Team
 
-- Solo participant: _[your name, university]_
+**Team DeskGuard** (solo)
+
+- Member: _[your name, university]_
