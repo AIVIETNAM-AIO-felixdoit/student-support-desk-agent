@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: student-support-desk-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py serve
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: LLAMA_API_KEY
+        sync: false
+      - key: LLAMA_BASE_URL
+        value: https://api.meta.ai/v1
+      - key: LLAMA_MODEL
+        value: muse-spark-1.3
+      - key: LLM_DAILY_LIMIT
+        value: "300"
+      - key: IP_HOURLY_LIMIT
+        value: "30"
+      - key: PUBLIC_DEMO
+        value: "1"
+      - key: DESK_DB
+        value: /tmp/desk.db

@@ -109,6 +109,12 @@ python app.py queue | python app.py log
 
 Demo users: `S1001` and `S1003` (verified students), `S1002` (unverified), `STAFF01` (staff, used by the UI's staff buttons).
 
+### Deploy (Render)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/AIVIETNAM-AIO-felixdoit/student-support-desk-agent)
+
+`render.yaml` sets up a free web service. You only provide `LLAMA_API_KEY`. The public demo is capped by `LLM_DAILY_LIMIT` and `IP_HOURLY_LIMIT`. Past the cap it visibly falls back to rules.
+
 ## 7. Technologies
 
 Python 3 standard library only (`sqlite3`, `http.server`, `urllib`, `unittest`), and the Meta Model API (muse-spark-1.3, OpenAI-compatible chat completions).

@@ -1,0 +1,2 @@
+# No runtime dependencies: Python standard library only.
+# (edge-tts is only needed for scripts/make_demo.py)

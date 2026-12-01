@@ -32,10 +32,25 @@ def available() -> bool:
     return bool(os.environ.get("LLAMA_API_KEY"))
 
 
+DAILY_LIMIT = int(os.environ.get("LLM_DAILY_LIMIT", "0"))  # 0 = unlimited (public deploy sets it)
+_usage = {"day": None, "count": 0}
+
+
+def _consume_quota():
+    import datetime
+    today = datetime.date.today().isoformat()
+    if _usage["day"] != today:
+        _usage.update(day=today, count=0)
+    if DAILY_LIMIT and _usage["count"] >= DAILY_LIMIT:
+        raise LLMError(f"daily LLM quota ({DAILY_LIMIT}) reached on this public demo")
+    _usage["count"] += 1
+
+
 def chat_json(system: str, user: str, timeout: int = 30) -> dict:
     key = os.environ.get("LLAMA_API_KEY")
     if not key:
         raise LLMError("LLAMA_API_KEY not set")
+    _consume_quota()
     body = {
         "model": MODEL,
         "temperature": 0,
