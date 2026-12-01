@@ -2,12 +2,14 @@
 
 ![Student Support Desk Agent](assets/thumbnail.png)
 
-**Team DeskGuard** · **[Live app](https://deskguard-agent.azurewebsites.net)** · [Static snapshot](https://aivietnam-aio-felixdoit.github.io/student-support-desk-agent/) · [Demo video (live)](demo/demo_live_azure.mp4)
+**Team DeskGuard** · **[Live app](https://deskguard-agent.azurewebsites.net)** · [Static snapshot](https://aivietnam-aio-felixdoit.github.io/student-support-desk-agent/) · **[Demo video (YouTube)](https://youtu.be/ds4zufKvcWc)**
 
 **Track:** Public Life & Access / Community & Operations
 **Tagline:** An agent that turns messy student requests into accountable actions, and knows when to hand them to a human.
 
 ## Demo video
+
+**Watch:** https://youtu.be/ds4zufKvcWc
 
 - **[`demo/demo_live_azure.mp4`](demo/demo_live_azure.mp4)** (2:02, recommended): narrated and recorded **against the public Azure deployment**. Every request is POSTed to `deskguard-agent.azurewebsites.net` and every frame is the page the live server returned. Includes a real incorrect decision: an exam-reschedule request was auto-routed to facilities, then a staff correction reverted the work order and re-routed it to the registrar. Regenerate with `python scripts/make_demo_live.py`.
 - [`demo/demo_walkthrough.mp4`](demo/demo_walkthrough.mp4) (2:46): the same walkthrough recorded locally (`python scripts/make_demo.py`).
