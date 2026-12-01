@@ -81,12 +81,22 @@ def chat_json(system: str, user: str, timeout: int = 30, _retry=True) -> dict:
         raise LLMError("LLAMA_API_KEY not set")
     if _retry:
         _consume_quota()
-    try:
-        return _chat(key, system, user, timeout)
-    except LLMError as e:
-        if _retry and "model_not_found" in str(e) and _fallback_model():
-            return chat_json(system, user, timeout, _retry=False)
-        raise
+    # Meta Model API intermittently answers model_not_found / empty model lists for a key
+    # that does have access, so retry with backoff before falling back to rules.
+    import time
+    last = None
+    for delay in (0, 1, 2, 4):
+        if delay:
+            time.sleep(delay)
+        try:
+            return _chat(key, system, user, timeout)
+        except LLMError as e:
+            last = e
+            if "model_not_found" not in str(e) and "HTTP 429" not in str(e) and "HTTP 5" not in str(e):
+                raise
+    if _retry and _fallback_model():
+        return chat_json(system, user, timeout, _retry=False)
+    raise last
 
 
 def _chat(key, system, user, timeout):
