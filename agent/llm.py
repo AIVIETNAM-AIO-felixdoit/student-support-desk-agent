@@ -2,8 +2,8 @@
 
 Env vars:
   LLAMA_API_KEY   - required for LLM mode
-  LLAMA_BASE_URL  - default https://api.llama.com/compat/v1
-  LLAMA_MODEL     - default Llama-4-Maverick-17B-128E-Instruct-FP8
+  LLAMA_BASE_URL  - default https://api.meta.ai/v1 (Meta Model API)
+  LLAMA_MODEL     - default muse-spark-1.3
 If the key is missing or the call fails, callers fall back to rules and
 lower confidence (the system never pretends the LLM answered).
 """
@@ -20,8 +20,8 @@ if os.path.exists(_ENV):  # minimal .env loader (KEY=value lines)
         if _k and not _k.startswith("#") and _v.strip():
             os.environ.setdefault(_k.strip(), _v.strip().strip('"'))
 
-BASE_URL = os.environ.get("LLAMA_BASE_URL", "https://api.llama.com/compat/v1").rstrip("/")
-MODEL = os.environ.get("LLAMA_MODEL", "Llama-4-Maverick-17B-128E-Instruct-FP8")
+BASE_URL = os.environ.get("LLAMA_BASE_URL", "https://api.meta.ai/v1").rstrip("/")
+MODEL = os.environ.get("LLAMA_MODEL", "muse-spark-1.3")
 
 
 class LLMError(Exception):

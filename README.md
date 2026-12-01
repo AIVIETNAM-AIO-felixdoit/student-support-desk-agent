@@ -13,7 +13,7 @@ This system takes any free-text request and runs it through **five typed decisio
 
 ```
 free-text request + requester ID
-  -> D1 Extraction (Meta Llama LLM, rule cross-check)  -> Extraction{category, amount, deadline, people, confidence, injection_suspected}
+  -> D1 Extraction (Meta muse-spark-1.3 LLM, rule cross-check)  -> Extraction{category, amount, deadline, people, confidence, injection_suspected}
   -> D2 Urgency scoring (rules)                         -> UrgencyScore{score 0-100, level, reasons}
   -> D3 Routing (rules + confidence thresholds)         -> Routing{queue, proposed_action, mode: auto|human_review|escalate_now|clarify}
   -> D4 Permission check (policy table)                 -> PermissionCheck{allowed, requires_approval, reasons}
@@ -92,7 +92,7 @@ Safety overrides: if safety keywords appear, the category is forced to `wellbein
 ```bash
 # Python 3.10+, no dependencies
 set LLAMA_API_KEY=...            # Windows (bash: export LLAMA_API_KEY=...)
-# optional: LLAMA_MODEL (default Llama-4-Maverick-17B-128E-Instruct-FP8), LLAMA_BASE_URL (default https://api.llama.com/compat/v1)
+# or put LLAMA_API_KEY=... in a .env file. Optional: LLAMA_MODEL (default muse-spark-1.3), LLAMA_BASE_URL (default https://api.meta.ai/v1)
 python app.py serve              # http://localhost:8000
 python -m unittest -v tests.test_agent
 python app.py submit S1001 "locked out of my account, assignment due tonight"
@@ -103,7 +103,7 @@ Demo users: `S1001` and `S1003` (verified students), `S1002` (unverified), `STAF
 
 ## 7. Technologies
 
-Python 3 standard library only (`sqlite3`, `http.server`, `urllib`, `unittest`), and the Meta Llama API (OpenAI-compatible endpoint).
+Python 3 standard library only (`sqlite3`, `http.server`, `urllib`, `unittest`), and the Meta Model API (muse-spark-1.3, OpenAI-compatible chat completions).
 
 ## 8. Limitations (honest)
 
